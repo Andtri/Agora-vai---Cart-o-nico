@@ -1,6 +1,6 @@
 # Agora vai: cartão digital de 03/01/2027
 
-Página única da série "Agora vai". A pessoa escreve durante a mensagem, gera a imagem do cartão, salva no celular e pode abrir o canal devocional no WhatsApp.
+Página única da série "Agora vai". A pessoa escreve durante a mensagem, gera a imagem do cartão, salva no celular e recebe o convite para o Maná, o devocional da Central no WhatsApp.
 
 ## Como publicar
 
@@ -13,14 +13,14 @@ Página única da série "Agora vai". A pessoa escreve durante a mensagem, gera 
 - A imagem é gerada no próprio aparelho.
 - A página não carrega nada de fora: fonte, marcas e código estão dentro do arquivo.
 - A política de segurança no topo do arquivo (`Content-Security-Policy`) faz o navegador bloquear envio de dados e arquivos externos. Se for incluir medição de acesso, ela precisa ser ajustada.
-- O único link externo é o do canal devocional no WhatsApp.
+- O único link externo é o do canal do Maná no WhatsApp.
 
 ## O que conferir antes do culto
 
 1. iPhone (Safari): gerar o cartão, tocar em "Salvar imagem" e escolher "Salvar Imagem" no menu.
 2. Android (Chrome): gerar o cartão, tocar em "Salvar imagem" e achar a imagem na galeria ou em Downloads.
 3. Abrir o link pelo WhatsApp: se o botão não salvar, tocar e segurar a imagem.
-4. O botão "Abrir o Canal devocional" leva ao canal certo.
+4. Depois de salvar ou compartilhar, aparece o convite do Maná. O botão "Receber o Maná" leva ao canal certo.
 
 ## O que não está aqui
 

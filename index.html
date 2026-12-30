@@ -37,7 +37,8 @@ h1,h2,p{margin:0}
 .hl span{padding:2px 6px;margin-left:-6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 form{padding-block:14px 48px}
 .q{margin-top:38px}
-.q .hl{display:block;font-size:22px;line-height:1.45;margin-bottom:12px}
+.q .hl{display:block;font-size:22px;line-height:1.45;margin-bottom:6px}
+.qs{font-size:19px;line-height:1.35;margin-bottom:12px}.qs small{display:block;font-size:15px;color:#5c5a52;margin-top:4px}
 .sb{display:block;font-weight:600;margin:18px 0 8px}
 textarea,input{display:block;width:100%;font:400 18px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px;min-height:56px}
 textarea{resize:vertical}
@@ -95,16 +96,14 @@ textarea:focus,input:focus{outline:3px solid var(--or);outline-offset:0}
   <div class="strip" id="st"><div class="in"><span>Nova Série<br>de Mensagens</span><span class="lg" id="lg"></span></div></div>
   <div class="col"><svg class="ln" viewBox="0 0 241 74" preserveAspectRatio="none" aria-hidden="true"><path d="M48.8 0L37.6 74M97.2 0L86 74M202.9 0L191.7 74" stroke="#fcf9ed" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="in">Domingo<br>03/jan.</div></div>
   <div class="hd in"><h1 class="be" id="tt"><span class="sr">Decisão. Por que eu não consigo mudar?</span></h1>
-  <p class="hl" style="font-size:20px;margin-top:24px"><span style="background:var(--ye)">Agora vai: Ano novo, vida nova</span></p><p>4 passos para começar 2027</p></div>
+  <p class="hl" style="font-size:20px;margin-top:24px"><span style="background:var(--ye)">Agora vai: Ano novo, vida nova</span></p><p>4 decisões para começar 2027</p></div>
 </header>
 <form class="in" id="f" autocomplete="off">
   <div class="q" style="margin-top:22px"><label class="sb" for="nome" style="font-size:20px">Seu nome <span style="font-weight:400">(opcional)</span></label><p class="nt" style="margin:0 0 8px">Se preferir, deixe em branco.</p><input type="text" id="nome" maxlength="30" autocomplete="given-name"></div>
-  <div class="q"><label class="hl" for="deus"><span style="background:var(--gr)">O que aprendo sobre Deus?</span></label><textarea id="deus" rows="3" maxlength="140"></textarea></div>
-  <div class="q"><label class="hl" for="mim"><span style="background:var(--li)">O que aprendo sobre mim?</span></label><textarea id="mim" rows="3" maxlength="140"></textarea></div>
-  <div class="q" role="group" aria-labelledby="q3"><p class="hl" id="q3"><span style="background:var(--ye)">O que aplico na minha vida?</span></p>
-    <label class="sb" for="assumo" style="margin-top:0">Eu assumo</label><textarea id="assumo" rows="2" maxlength="90"></textarea>
-    <label class="sb" for="paro">Eu paro de</label><textarea id="paro" rows="2" maxlength="90"></textarea>
-    <label class="sb" for="passo">Meu primeiro passo</label><textarea id="passo" rows="2" maxlength="90"></textarea></div>
+  <div class="q"><label class="hl" for="assumo"><span style="background:var(--gr)">Eu decido assumir</span></label><p class="qs" id="d-assumo">O que está ao meu alcance mudar?</p><textarea id="assumo" rows="2" maxlength="100" aria-describedby="d-assumo"></textarea></div>
+  <div class="q"><label class="hl" for="acredito"><span style="background:var(--li)">Eu decido acreditar</span></label><p class="qs" id="d-acredito">Que mudança eu achava impossível?</p><textarea id="acredito" rows="2" maxlength="100" aria-describedby="d-acredito"></textarea></div>
+  <div class="q"><label class="hl" for="paro"><span style="background:var(--ye)">Eu decido priorizar</span></label><p class="qs" id="d-paro">O que preciso deixar de fazer?</p><textarea id="paro" rows="2" maxlength="100" aria-describedby="d-paro"></textarea></div>
+  <div class="q"><label class="hl" for="passo"><span style="background:var(--or)">Eu decido agir</span></label><p class="qs" id="d-passo">Qual é o meu primeiro passo?<small>Pense em uma área: aprendizado, saúde, vida com Deus ou pessoas.</small></p><textarea id="passo" rows="2" maxlength="100" aria-describedby="d-passo"></textarea></div>
   <button class="bt" type="submit" style="margin-top:28px">Gerar meu cartão</button>
   <p class="ms" id="ms" role="status"></p>
   <p class="nt" style="margin-top:0">O que você escreve fica só neste aparelho. A igreja não recebe nem vê.</p>
@@ -137,12 +136,12 @@ const ART={"G":{"(":[13.5,"M0 -93.5C0 -104.1 3.8 -109.4 11.6 -109.4L13.5 -109.4L
 const INK='#232324',CR='#fcf9ed',OR='#ee794d',OR2='#e8663d',LI='#d4c0d9',YE='#f8b14b',GR='#a4ceba',SA='#d1cab1',MT='#5c5a52';
 const TIT=['(DECISÃO)','POR QUE EU NÃO','CONSIGO MUDAR?'];
 /* Para trocar a passagem do cartão, edite só estas duas linhas. */
-const VERSO='“Pois é Deus quem produz em vocês tanto o querer quanto o realizar, de acordo com a boa vontade dele.”';
+const VERSO='“Pois é Deus quem efetua em vocês tanto o querer quanto o realizar, de acordo com a boa vontade dele.”';
 const REFERENCIA='Filipenses 2:13 (NVI)';
 /* Pedido que vai no cartão compartilhado e na mensagem que acompanha a imagem. */
 const PEDIDO=['Pode orar por mim?','E de vez em quando me pergunta: “E aí, foi?”'];
 const MENSAGEM='Agora vai! Esse é o meu compromisso para 2027. Pode orar por mim? E de vez em quando me pergunta: “E aí, foi?”';
-const $=i=>document.getElementById(i),KEY='agoravai-2027-01-03',IDS=['deus','mim','assumo','paro','passo','nome'];
+const $=i=>document.getElementById(i),KEY='agoravai-2027-01-03',IDS=['assumo','acredito','paro','passo','nome'];
 
 /* ===== Títulos e marcas na página ===== */
 const passo=(pv,ch)=>pv?ART.K[pv+ch]??(pv==='('||ch===')'?28:6.5):0;
@@ -185,15 +184,14 @@ async function desenha(envio=false){
    const larg=()=>L.reduce((a,[t,p])=>{F(p,ns);return a+x.measureText(t).width},0);while(larg()>900&&ns>34)ns-=1;
    x.fillStyle=INK;mix(90,826,ns,L);x.fillRect(90,862,900,3)}
   // respostas: rótulos com tamanho fixo e o maior corpo de texto que cabe
-  const B=[['O que aprendo sobre Deus?',GR,[['',v('deus')]]],['O que aprendo sobre mim?',LI,[['',v('mim')]]],['O que aplico na minha vida?',YE,[['Eu assumo',v('assumo')],['Eu paro de',v('paro')],['Meu primeiro passo',v('passo')]]]]
-    .map(([q,k,a])=>[q,k,a.filter(r=>r[1])]).filter(b=>b[2].length);
-  const T=904,D=FX-36,RT=32,SB=26;let s=44,h,M;
-  const mede=()=>{h=0;M=B.map(([q,k,a])=>{h+=RT*1.45;return[q,k,a.map(([l,t],i)=>{F(600,s);const w=quebra(x,t,900);h+=(l?SB*1.3:0)+w.length*s*1.2+(i<a.length-1?s*.28:0);return[l,w]})]})};
+  const B=[['Eu decido assumir',GR,'O que está ao meu alcance mudar?','assumo'],['Eu decido acreditar',LI,'Que mudança eu achava impossível?','acredito'],['Eu decido priorizar',YE,'O que preciso deixar de fazer?','paro'],['Eu decido agir',OR,'Qual é o meu primeiro passo?','passo']]
+    .map(([q,k,p,i])=>[q,k,p,v(i)]).filter(b=>b[3]);
+  const T=904,D=FX-36,RT=32,SB=26;let s=42,h,M;
+  const mede=()=>{h=0;M=B.map(([q,k,p,t])=>{F(600,s);const w=quebra(x,t,900);h+=RT*1.45+w.length*s*1.2;return[q,k,p,w]})};
   for(;s>=22;s--){mede();if(h+(B.length-1)*s*.75<=D-T)break}
   const vao=B.length>1?Math.min(s*1.5,(D-T-h)/(B.length-1)):0;let y=T+Math.max(0,Math.min(30,(D-T-h-vao*(B.length-1))/2));
-  for(const [q,k,a] of M){marca(q,90,y+RT,RT,k);y+=RT*1.45;
-    a.forEach(([l,w],i)=>{if(l){y+=SB*1.3;x.fillStyle=MT;F(400,SB);x.fillText(l,90,y-SB*.1)}F(600,s);x.fillStyle=INK;for(const t of w){y+=s*1.2;x.fillText(t,90,y-s*.2)}if(i<a.length-1)y+=s*.28});
-    y+=vao}
+  for(const [q,k,p,w] of M){marca(q,90,y+RT,RT,k);const lx=90+x.measureText(q).width+26;x.fillStyle=MT;F(400,SB);x.fillText(p,lx,y+RT-1);y+=RT*1.45;
+    F(600,s);x.fillStyle=INK;for(const t of w){y+=s*1.2;x.fillText(t,90,y-s*.2)}y+=vao}
   // faixa final: passagem bíblica e assinatura da série
   R(OR,FX,1920-FX);x.strokeStyle=OR2;x.lineWidth=2.5;x.beginPath();for(const a of [260,478,950]){x.moveTo(a,FX);x.lineTo(a-59.3,1920)}x.stroke();
   x.fillStyle=INK;F(500,37);let z=FX+(envio?68:80),lv=900;const nl=quebra(x,VERSO,900).length;while(lv>500&&quebra(x,VERSO,lv-10).length===nl)lv-=10;for(const t of quebra(x,VERSO,lv)){x.fillText(t,90,z);z+=48}F(700,31);x.fillText(REFERENCIA,90,z+6);
@@ -216,7 +214,7 @@ const aviso=(t,ok=false)=>{$('tip').hidden=!t;$('tip').className=ok?'ok':'';$('t
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 function manual(){$('lug').append($('mana'));$('nao').hidden=$('fx').hidden=true;$('lm').hidden=true;visto=true;$('cp').hidden=true;$('save').hidden=true;$('rs').className='seg';$('rs').textContent=SEG;$('tip').hidden=true;$('res').scrollTop=0}
 $('f').addEventListener('submit',async e=>{e.preventDefault();
-  if(!IDS.slice(0,5).some(v)){$('ms').textContent='Escreva pelo menos uma resposta para gerar seu cartão.';$('deus').focus();return}
+  if(!IDS.slice(0,4).some(v)){$('ms').textContent='Escreva pelo menos uma resposta para gerar seu cartão.';$('assumo').focus();return}
   volta=e.submitter;$('ms').textContent='Gerando seu cartão…';document.activeElement?.blur?.();
   try{const [u,f]=arquivo(await desenha(),FN),[,g]=arquivo(await desenha(true),'agora-vai-ora-comigo.jpg');blob=arq=f;arqE=g;
     if(window.claude&&!dl)await Promise.race([DP,new Promise(r=>setTimeout(r,1500))]);
@@ -243,7 +241,7 @@ $('save').onclick=async()=>{
   aviso(MOB?'Imagem salva. Veja na galeria ou em Downloads.':'Imagem salva na pasta de downloads.',true);await espera(1200);convite()};
 const fecha=()=>{$('res').hidden=true;document.body.style.overflow='';$('pg').inert=false;volta?.focus?.({preventScroll:true})};
 $('back').onclick=fecha;addEventListener('keydown',e=>{if(e.key!=='Escape'||$('res').hidden)return;if($('md').hidden)fecha();else semConvite()});
-const hot=window.claude?.hot;hot?.snapshot?.(estado);hot?.ready?.(d=>{if(d?.deus!==undefined)poe(d)});
+const hot=window.claude?.hot;hot?.snapshot?.(estado);hot?.ready?.(d=>{if(d?.assumo!==undefined)poe(d)});
 }
 </script>
 </body>

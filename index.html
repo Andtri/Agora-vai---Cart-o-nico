@@ -60,22 +60,31 @@ textarea:focus,input:focus{outline:3px solid var(--or);outline-offset:0}
 #res .bt{margin-top:10px;background:var(--ye);color:var(--ink)}
 #res .bt.o{background:none;color:var(--cr);box-shadow:inset 0 0 0 1.5px var(--cr)}
 #res :focus-visible{outline-color:var(--cr)}
-#tip{font-size:15px;margin:12px 0 0}
+#tip{font-size:15px;line-height:1.35;margin:12px 0 0;text-wrap:balance}
+#tip.ok{font-size:17px;font-weight:600}
 #cp{margin:24px 0 14px;padding-top:16px;border-top:1px solid #5a5a5c}
-#v2 #cp{border:0;padding:0;margin:22px 0 14px}
 #cp p{font-size:18px;line-height:1.35;margin-top:14px}
 #cp .p2{font-size:15px;margin-top:8px;color:#d1cab1}
-#mana{background:#003e4b;color:#f7f3e8;border-radius:24px;padding:28px 22px 24px;margin-top:22px;text-align:left}
+#md{position:fixed;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;background:#121213b8}
+#mana{position:relative;width:100%;max-width:440px;max-height:94dvh;overflow-y:auto;background:#003e4b;color:#f7f3e8;border-radius:28px 28px 0 0;padding:32px 26px calc(18px + env(safe-area-inset-bottom));text-align:left}
+#md:not([hidden]) #mana{animation:sobe .28s ease-out}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#md:not([hidden]) #mana{animation:none}}
+@media(min-width:700px){#md{align-items:center}#mana{border-radius:28px;padding-bottom:20px}}
 #mana .mn{width:150px}
 #mana .as{font-size:16px;margin-top:10px}
-#mana .ps{margin-top:22px;padding:14px 16px;border-radius:14px;background:#0b4f5d;font-weight:600;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
-#mana .ps span{display:block;font-weight:400;font-size:15px;margin-bottom:3px}
-#mana h3{margin:22px 0 0;font-size:25px;line-height:1.18;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-#mana .tt{font-size:18px;line-height:1.35;margin-top:10px}
-#res #mana .bt{background:#f2be5c;color:#003e4b;margin-top:20px;padding-inline:14px}
+#mana blockquote{margin:26px 0 0;font-size:21px;line-height:1.36;text-wrap:balance}
+#mana cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:#b4c8c6}
+#mana h3{margin:26px 0 0;font-size:24px;line-height:1.18;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+#mana .tt{font-size:18px;line-height:1.35;margin-top:8px;text-wrap:pretty}
+#res #mana .bt{background:#f2be5c;color:#003e4b;margin-top:22px}
+#res #mana .tx{display:block;width:100%;color:#f7f3e8;font-size:17px;margin-top:8px}
 #mana .sg{font-size:15px;line-height:1.35;margin-top:12px;text-align:center;text-wrap:balance}
-#onde{margin-top:8px;text-wrap:balance}
-#pt{display:block;text-wrap:balance}
+#fx{position:absolute;top:18px;right:16px;width:44px;height:44px;padding:10px;border:0;background:none;color:#f7f3e8;cursor:pointer}
+#fx svg{display:block;width:24px;height:24px}
+@media(max-height:680px){#md #mana{padding-top:22px}#md .mn{width:120px}#md blockquote{margin-top:16px;font-size:18px}#md h3{margin-top:16px;font-size:21px}#md .tt{font-size:16px}#res #md .bt{margin-top:14px;min-height:52px}#md .sg{margin-top:8px;font-size:14px}#res #md .tx{margin-top:0}}
+#lug #mana{max-width:none;max-height:none;border-radius:24px;margin-top:20px;padding-bottom:26px}
+#lm{color:#f2be5c!important}
 #res .tx{color:var(--cr);font-size:16px;margin-top:14px}
 @media(min-width:700px){.col{height:140px}.hd{margin-top:-60px}.hd h1{--c:76px}}
 </style>
@@ -109,16 +118,17 @@ textarea:focus,input:focus{outline:3px solid var(--or);outline-offset:0}
   <p id="tip" role="status"></p>
   <div id="cp"><button class="bt o" type="button" id="env">Compartilhar com alguém</button>
   <p>Pode ser seu cônjuge, um amigo<br>ou alguém da sua célula.</p><p class="p2">O cartão vai com um pedido de oração no final.</p></div>
-  <button class="tx" type="button" id="back">Voltar e editar</button></div>
-  <div id="v2" hidden><h2 id="r2" tabindex="-1">Pronto. Agora vai!</h2><p id="onde"></p>
-  <!-- Convite para o Maná: aparece depois de salvar ou compartilhar -->
-  <div id="mana"><svg class="mn" viewBox="-4 -752 2436 756" role="img" aria-label="Maná"><g fill="#f7f3e8"><path d="M11 -500H75A11 11 0 0 1 86 -489V-11A11 11 0 0 1 75 0H11A11 11 0 0 1 0 -11V-489A11 11 0 0 1 11 -500ZM0 -279A221 221 0 0 1 442 -279V-11A11 11 0 0 1 431 0H367A11 11 0 0 1 356 -11V-279A135 135 0 0 0 86 -279ZM356 -279A221 221 0 0 1 798 -279V-11A11 11 0 0 1 787 0H723A11 11 0 0 1 712 -11V-279A135 135 0 0 0 442 -279Z"/><path transform="translate(850.1)" d="M0 -250A250 250 0 0 1 500 -250A250 250 0 0 1 0 -250ZM86 -250A164 164 0 0 0 414 -250A164 164 0 0 0 86 -250ZM425 -500H489A11 11 0 0 1 500 -489V-11A11 11 0 0 1 489 0H425A11 11 0 0 1 414 -11V-489A11 11 0 0 1 425 -500Z"/><path transform="translate(1434.1)" d="M11 -500H75A11 11 0 0 1 86 -489V-11A11 11 0 0 1 75 0H11A11 11 0 0 1 0 -11V-489A11 11 0 0 1 11 -500ZM0 -279A221 221 0 0 1 442 -279V-11A11 11 0 0 1 431 0H367A11 11 0 0 1 356 -11V-279A135 135 0 0 0 86 -279Z"/><path transform="translate(1928.2)" d="M0 -250A250 250 0 0 1 500 -250A250 250 0 0 1 0 -250ZM86 -250A164 164 0 0 0 414 -250A164 164 0 0 0 86 -250ZM425 -500H489A11 11 0 0 1 500 -489V-11A11 11 0 0 1 489 0H425A11 11 0 0 1 414 -11V-489A11 11 0 0 1 425 -500Z"/></g><path transform="translate(2220.2 -638) scale(205)" fill="#f2be5c" d="M-.42 .30C-.52 .10 -.38 -.18 -.10 -.36C.16 -.53 .44 -.52 .53 -.36C.62 -.18 .46 .10 .18 .30C-.06 .47 -.32 .48 -.42 .30Z"/></svg><p class="as">o devocional da Central</p>
-  <p class="ps" id="ps"><span>Meu primeiro passo</span><b id="pt" style="font-weight:600"></b></p>
-  <h3 id="mh"></h3><p class="tt">Receba no WhatsApp a Palavra que alimenta a sua semana.</p>
-  <a class="bt" id="ir" href="https://whatsapp.com/channel/0029VbCEzG2CcW4h1MibIH1E" target="_blank" rel="noopener">Receber o Maná</a>
-  <p class="sg">No canal, toque em “Seguir” e ative o sininho.</p></div>
-  <div id="lug"></div>
-  <button class="tx" type="button" id="ver">Ver meu cartão de novo</button></div>
+  <a class="tx" id="lm" href="https://whatsapp.com/channel/0029VbCEzG2CcW4h1MibIH1E" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center" hidden>Conheça o Maná</a>
+  <button class="tx" type="button" id="back">Voltar e editar</button>
+  <div id="lug"></div></div>
+</div>
+<!-- Convite para o Maná: sobe uma única vez, depois de salvar ou compartilhar, e fecha em "Agora não" -->
+<div id="md" hidden><div id="mana" role="dialog" aria-modal="true" aria-labelledby="mh" tabindex="-1"><button type="button" id="fx" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><svg class="mn" viewBox="-4 -752 2436 756" role="img" aria-label="Maná"><g fill="#f7f3e8"><path d="M11 -500H75A11 11 0 0 1 86 -489V-11A11 11 0 0 1 75 0H11A11 11 0 0 1 0 -11V-489A11 11 0 0 1 11 -500ZM0 -279A221 221 0 0 1 442 -279V-11A11 11 0 0 1 431 0H367A11 11 0 0 1 356 -11V-279A135 135 0 0 0 86 -279ZM356 -279A221 221 0 0 1 798 -279V-11A11 11 0 0 1 787 0H723A11 11 0 0 1 712 -11V-279A135 135 0 0 0 442 -279Z"/><path transform="translate(850.1)" d="M0 -250A250 250 0 0 1 500 -250A250 250 0 0 1 0 -250ZM86 -250A164 164 0 0 0 414 -250A164 164 0 0 0 86 -250ZM425 -500H489A11 11 0 0 1 500 -489V-11A11 11 0 0 1 489 0H425A11 11 0 0 1 414 -11V-489A11 11 0 0 1 425 -500Z"/><path transform="translate(1434.1)" d="M11 -500H75A11 11 0 0 1 86 -489V-11A11 11 0 0 1 75 0H11A11 11 0 0 1 0 -11V-489A11 11 0 0 1 11 -500ZM0 -279A221 221 0 0 1 442 -279V-11A11 11 0 0 1 431 0H367A11 11 0 0 1 356 -11V-279A135 135 0 0 0 86 -279Z"/><path transform="translate(1928.2)" d="M0 -250A250 250 0 0 1 500 -250A250 250 0 0 1 0 -250ZM86 -250A164 164 0 0 0 414 -250A164 164 0 0 0 86 -250ZM425 -500H489A11 11 0 0 1 500 -489V-11A11 11 0 0 1 489 0H425A11 11 0 0 1 414 -11V-489A11 11 0 0 1 425 -500Z"/></g><path transform="translate(2220.2 -638) scale(205)" fill="#f2be5c" d="M-.42 .30C-.52 .10 -.38 -.18 -.10 -.36C.16 -.53 .44 -.52 .53 -.36C.62 -.18 .46 .10 .18 .30C-.06 .47 -.32 .48 -.42 .30Z"/></svg><p class="as">o devocional da Central</p>
+  <blockquote>“Eu lhes farei chover pão do céu. O povo sairá e recolherá diariamente a porção necessária para aquele dia.”<cite>Êxodo 16:4 (NVI)</cite></blockquote>
+  <h3 id="mh">Quer ganhar força para avançar?</h3><p class="tt">Recolha a sua porção no WhatsApp, ao longo da semana.</p>
+  <a class="bt" id="ir" href="https://whatsapp.com/channel/0029VbCEzG2CcW4h1MibIH1E" target="_blank" rel="noopener">Quero receber</a>
+  <p class="sg">No canal, toque em “Seguir” e ative o sininho.</p>
+  <button class="tx" type="button" id="nao">Agora não</button></div>
 </div></section>
 <script>
 {
@@ -198,38 +208,41 @@ const DP=window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{});
 const arquivo=(c,n)=>{const u=c.toDataURL('image/jpeg',.93),b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return[u,new File([a],n,{type:'image/jpeg'})]};
 const pode=()=>{try{return !!navigator.canShare?.({files:[arq]})}catch(e){return false}};
 const SEG=MOB?'Toque e segure a imagem e escolha a opção de salvar.':'Clique com o botão direito na imagem e escolha salvar.';
-/* Duas etapas: 1) cartão, com foco em salvar; 2) convite para o Maná, depois de salvar ou compartilhar. */
-let feito=null;
-function etapa(n){$('v1').hidden=n===2;$('v2').hidden=n===1;for(const i of['r2','onde','ver'])$(i).hidden=n===3;
-  const p=v('passo');$('ps').hidden=!p;$('pt').textContent=p;$('mh').textContent=p?'Quer ganhar força para dar esse passo?':'Quer ganhar força para avançar?';
-  if(n===2&&feito==='save')$('lug').append($('cp'));else $('v1').insertBefore($('cp'),$('back'));
-  $('ver').textContent=feito==='env'?'Voltar para salvar meu cartão':'Ver meu cartão de novo';
-  $('res').setAttribute('aria-labelledby',n===2?'r2':'rt');$('res').scrollTop=0}
-function pronto(q,txt=''){feito=q;etapa(2);$('onde').textContent=txt;$('onde').hidden=!txt;$('r2').focus({preventScroll:true})}
-function manual(){etapa(3);$('cp').hidden=true;$('save').hidden=true;$('rs').className='seg';$('rs').textContent=SEG;$('tip').hidden=true;$('res').scrollTop=0}
+/* O cartão nunca sai da tela. O convite do Maná sobe por cima, uma única vez. */
+let visto=false;
+function convite(){if(visto||$('res').hidden)return;visto=true;$('v1').inert=true;$('md').hidden=false;$('mana').scrollTop=0;$('mana').focus({preventScroll:true})}
+function semConvite(){$('md').hidden=true;$('v1').inert=false;$('lm').hidden=false;$('rt').focus({preventScroll:true})}
+const aviso=(t,ok=false)=>{$('tip').hidden=!t;$('tip').className=ok?'ok':'';$('tip').textContent=t};
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function manual(){$('lug').append($('mana'));$('nao').hidden=$('fx').hidden=true;$('lm').hidden=true;visto=true;$('cp').hidden=true;$('save').hidden=true;$('rs').className='seg';$('rs').textContent=SEG;$('tip').hidden=true;$('res').scrollTop=0}
 $('f').addEventListener('submit',async e=>{e.preventDefault();
   if(!IDS.slice(0,5).some(v)){$('ms').textContent='Escreva pelo menos uma resposta para gerar seu cartão.';$('deus').focus();return}
   volta=e.submitter;$('ms').textContent='Gerando seu cartão…';document.activeElement?.blur?.();
   try{const [u,f]=arquivo(await desenha(),FN),[,g]=arquivo(await desenha(true),'agora-vai-ora-comigo.jpg');blob=arq=f;arqE=g;
     if(window.claude&&!dl)await Promise.race([DP,new Promise(r=>setTimeout(r,1500))]);
-    const s=pode();$('out').src=u;$('save').hidden=false;$('cp').hidden=!s||!MOB;$('rs').className='';$('rs').textContent='Salve a imagem para não perder.';$('tip').hidden=true;$('tip').textContent='';feito=null;etapa(1);
+    const s=pode();$('out').src=u;$('save').hidden=false;$('cp').hidden=!s||!MOB;$('rs').className='';$('rs').textContent='Salve a imagem para não perder.';aviso(MOB?'Se não salvar, toque e segure a imagem.':'');
     if((window.claude&&!dl&&!s)||(IOS&&!s&&!dl)||(APP&&!s))manual();
     $('res').hidden=false;$('res').scrollTop=0;document.body.style.overflow='hidden';$('pg').inert=true;$('rt').focus();$('ms').textContent=''}
   catch(x){$('ms').textContent='Não foi possível gerar a imagem. Tente de novo.'}});
-const aviso=t=>{$('tip').hidden=!t;$('tip').textContent=t};
 const envia=async()=>{try{await navigator.share({files:[arq]});return 'ok'}catch(e){return e?.name==='AbortError'?'fechou':''}};
-$('env').onclick=async()=>{const fim=()=>pronto(feito||'env');
-  try{await navigator.share({files:[arqE],text:MENSAGEM});fim()}catch(e){if(e?.name==='AbortError')return;
-  try{await navigator.share({files:[arqE]});fim()}catch(x){if(x?.name!=='AbortError'){etapa(1);aviso('Não foi possível compartilhar aqui. Salve a imagem e envie pelo WhatsApp.')}}}};
-$('ver').onclick=()=>{etapa(1);$('rt').focus({preventScroll:true})};
+$('env').onclick=async()=>{
+  try{await navigator.share({files:[arqE],text:MENSAGEM})}catch(e){if(e?.name==='AbortError')return;
+  try{await navigator.share({files:[arqE]})}catch(x){if(x?.name!=='AbortError')aviso('Não foi possível compartilhar aqui. Salve a imagem e envie pelo WhatsApp.');return}}
+  await espera(700);convite()};
+$('nao').onclick=$('fx').onclick=semConvite;$('ir').onclick=()=>{if(!visto||$('md').hidden)return;setTimeout(semConvite,400)};
+$('md').onclick=e=>{if(e.target===$('md'))semConvite()};
 $('save').onclick=async()=>{
-  if(dl){try{await dl.save({filename:FN,data:blob});pronto('save');return}catch(e){}manual();return}
-  if(IOS&&pode()){const q=await envia();if(q==='ok')pronto('save');else if(q)aviso('Para guardar, toque em “Salvar Imagem” no menu.');else manual();return}      // no iPhone, salvar na galeria passa pelo menu do sistema
+  if(dl){try{await dl.save({filename:FN,data:blob});aviso('Imagem salva.',true);await espera(900);convite();return}catch(e){}manual();return}
+  if(IOS&&pode()){                                        // no iPhone, salvar na galeria passa pelo menu do sistema
+    const q=await envia();
+    if(q==='ok'){aviso('Pronto. Procure seu cartão no app Fotos. Se não estiver lá, toque e segure a imagem.',true);await espera(1200);convite()}   // dá tempo de o iPhone terminar de salvar
+    else if(q)aviso('Para guardar, toque em “Salvar Imagem” no menu.');else manual();
+    return}
   if(window.claude){manual();return}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=FN;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-  pronto('save',MOB?'Seu cartão está na galeria ou em Downloads.':'Seu cartão está na pasta de downloads.')};
+  aviso(MOB?'Imagem salva. Veja na galeria ou em Downloads.':'Imagem salva na pasta de downloads.',true);await espera(1200);convite()};
 const fecha=()=>{$('res').hidden=true;document.body.style.overflow='';$('pg').inert=false;volta?.focus?.({preventScroll:true})};
-$('back').onclick=fecha;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('res').hidden)fecha()});
+$('back').onclick=fecha;addEventListener('keydown',e=>{if(e.key!=='Escape'||$('res').hidden)return;if($('md').hidden)fecha();else semConvite()});
 const hot=window.claude?.hot;hot?.snapshot?.(estado);hot?.ready?.(d=>{if(d?.deus!==undefined)poe(d)});
 }
 </script>

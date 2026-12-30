@@ -20,7 +20,7 @@ Página única da série "Agora vai". A pessoa escreve durante a mensagem, gera 
 1. iPhone (Safari): gerar o cartão, tocar em "Salvar imagem" e escolher "Salvar Imagem" no menu.
 2. Android (Chrome): gerar o cartão, tocar em "Salvar imagem" e achar a imagem na galeria ou em Downloads.
 3. Abrir o link pelo WhatsApp: se o botão não salvar, tocar e segurar a imagem.
-4. Depois de salvar ou compartilhar, aparece o convite do Maná. O botão "Receber o Maná" leva ao canal certo.
+4. Depois de salvar ou compartilhar, o convite do Maná sobe por cima do cartão, uma única vez. "Quero receber" leva ao canal certo e "Agora não" volta ao cartão. Ao salvar de novo, o convite não aparece.
 
 ## O que não está aqui
 
